@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque Variable", sans-serif;
+  --font-sans: "Plus Jakarta Sans Variable", sans-serif;
+  --color-ink: #0b1440;
+  --color-brand: #2b63f6;
+  --color-sky: #7ea6ff;
+  --color-mist: #f1f5ff;
+  --color-frost: #e4ecff;
+  --animate-marquee: marquee 32s linear infinite;
+  --animate-marquee-y: marquee-y 34s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-liquid: liquid 9s ease-in-out infinite;
+  @keyframes marquee-y { to { transform: translateY(-50%); } }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  @keyframes float { 50% { transform: translateY(-12px); } }
+  @keyframes liquid {
+    0%,100% { border-radius: 58% 42% 55% 45% / 48% 55% 45% 52%; transform: rotate(0deg); }
+    33% { border-radius: 40% 60% 38% 62% / 60% 42% 58% 40%; transform: rotate(120deg); }
+    66% { border-radius: 62% 38% 60% 40% / 40% 62% 38% 60%; transform: rotate(240deg); }
+  }
+}
+
+html { overflow-x: clip; }
+body { @apply bg-mist font-sans text-ink antialiased; }
+h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.025em; }
+::selection { background: #2b63f6; color: #fff; }
+:focus-visible { outline: 3px solid #2b63f6; outline-offset: 3px; }
+
+/* liquid fill on buttons */
+.liquid { position: relative; overflow: hidden; isolation: isolate; }
+.liquid::before {
+  content: ""; position: absolute; left: -25%; top: 105%; width: 150%; aspect-ratio: 1;
+  border-radius: 42%; background: #0b1440; z-index: -1;
+  transition: top .7s cubic-bezier(.6,0,.2,1), transform 1.1s cubic-bezier(.6,0,.2,1);
+}
+.liquid:hover { color: #fff; }
+.liquid:hover::before { top: -45%; transform: rotate(180deg); }
+
+.link-line { background: linear-gradient(currentColor,currentColor) left bottom / 0 1.5px no-repeat; transition: background-size .5s cubic-bezier(.22,1,.36,1); padding-bottom: 4px; }
+.link-line:hover, .link-line[aria-current="page"] { background-size: 100% 1.5px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+}
+
+/* ---------- Phones only. Nothing in this block applies at 768px and wider. ---------- */
+@media (max-width: 767.98px) {
+  /* swipeable card rows */
+  .rail { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; gap: .85rem !important; margin-inline: -1.25rem !important; padding: .25rem 1.25rem 1.5rem !important; scroll-padding-inline: 1.25rem; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .rail::-webkit-scrollbar, .chips::-webkit-scrollbar { display: none; }
+  .rail > * { flex: 0 0 82%; min-width: 0; scroll-snap-align: start; margin: 0 !important; }
+  .rail > *, .rail > li > div { opacity: 1 !important; transform: none !important; }
+  .rail article { transform: none !important; margin: 0 !important; height: 100%; box-shadow: none; }
+  .chips { flex-wrap: nowrap !important; justify-content: flex-start !important; overflow-x: auto; scrollbar-width: none; margin-inline: -1.25rem; padding: .25rem 1.25rem; }
+  .chips > * { flex: none; white-space: nowrap; }
+  /* tighter vertical rhythm (page heroes are the first section, so they keep their spacing) */
+  main section.py-24, main section.py-28 { padding-block: 4rem; }
+  main section:not(:first-child).pt-24, main section:not(:first-child).pt-28 { padding-top: 4rem; }
+  main section.pb-24, main section.pb-28 { padding-bottom: 4rem; }
+  main section:not(:first-child) h2 { text-wrap: balance; }
+  main section.space-y-28 > * + * { margin-top: 4.5rem; }
+}
